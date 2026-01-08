@@ -1,0 +1,40 @@
+/* Style de base pour tous les snackbars */
+.jfx-snackbar-content {
+    -fx-padding: 20;
+    -fx-alignment: center;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+/* Snackbar d'erreur */
+.snackbar-error {
+    -fx-background-color: #f44336;
+    -fx-background-radius: 4px;
+}
+
+.snackbar-error .jfx-snackbar-toast {
+    -fx-text-fill: white;
+}
+
+/* Snackbar de succès */
+.snackbar-success {
+    -fx-background-color: #4CAF50;
+    -fx-background-radius: 4px;
+}
+
+.snackbar-success .jfx-snackbar-toast {
+    -fx-text-fill: white;
+}
+
+/* Snackbar d'avertissement (optionnel) */
+.snackbar-warning {
+    -fx-background-color: #FF9800;
+    -fx-background-radius: 4px;
+}
+
+/* Snackbar d'info (optionnel) */
+.snackbar-info {
+    -fx-background-color: #2196F3;
+    -fx-background-radius: 4px;
+}
