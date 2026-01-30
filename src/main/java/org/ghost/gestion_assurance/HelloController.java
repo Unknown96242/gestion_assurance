@@ -1,7 +1,6 @@
 package org.ghost.gestion_assurance;
 
 import com.jfoenix.controls.JFXSnackbar;
-import com.jfoenix.controls.JFXSnackbarLayout;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -10,16 +9,14 @@ import javafx.event.ActionEvent;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
-import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
-import javafx.util.Duration;
 import org.ghost.gestion_assurance.composants.Toast;
 import org.ghost.gestion_assurance.dao.AssuranceDao;
+import org.ghost.gestion_assurance.dao.TypeAssuranceDao;
 import org.ghost.gestion_assurance.entity.Assurance;
+import org.ghost.gestion_assurance.entity.TypeAssurance;
 
-import javax.swing.*;
 import java.awt.*;
-import java.awt.Label;
 import java.net.URL;
 import java.util.ResourceBundle;
 
@@ -27,6 +24,7 @@ import java.util.ResourceBundle;
 public class HelloController extends Component implements Initializable {
     private Assurance assuranceActuelle = new Assurance();
     private AssuranceDao assuranceDao;
+    private TypeAssuranceDao typeAssuranceDao;
     private Toast toast;
 
 
@@ -69,7 +67,23 @@ public class HelloController extends Component implements Initializable {
     @FXML
     private Button update_btn;
 
-    public HelloController() {this.assuranceDao = new AssuranceDao();}
+    @FXML
+    private Button search_btn;
+
+    @FXML
+    private TextField search_tf;
+
+    @FXML
+    private ComboBox<String> filter_cbx;
+
+    @FXML
+    private Button clearFiltre_btn;
+
+
+    public HelloController() {
+        this.assuranceDao = new AssuranceDao();
+        this.typeAssuranceDao = new TypeAssuranceDao();
+    }
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -79,6 +93,7 @@ public class HelloController extends Component implements Initializable {
         snackbar.setPrefWidth(750);
 
         toast = new Toast(snackbar);
+        getAllTypeAssurance();
         initialiseTable();
 
 
@@ -170,6 +185,30 @@ public class HelloController extends Component implements Initializable {
 
     }
 
+    @FXML
+    void searchAssurance(ActionEvent event) {
+
+        String search = search_tf.getText().trim();
+//        assuranceDao.getAssuranceLike(search);
+        affichageInfo_tab.getSelectionModel().clearSelection();
+        affichageInfo_tab.setItems(assuranceDao.getAssuranceLike(search));
+
+    }
+
+    @FXML
+    void clearFiltre(ActionEvent event) {
+        search_tf.clear();
+        this.initialiseTable();
+    }
+
+    void getAllTypeAssurance(){
+        ObservableList<String> type = typeAssuranceDao.findAllTypeAssuranceName();
+        filter_cbx.setItems(type);
+        filter_cbx.getItems().addAll();
+        filter_cbx.getSelectionModel().selectFirst();
+
+    }
+
     void selection(Assurance assurance){
 
         //Mettre a jour l'assurance selectionnee mis en cache
@@ -205,5 +244,7 @@ public class HelloController extends Component implements Initializable {
         return valide;
 
     }
+
+
 
 }

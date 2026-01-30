@@ -1,28 +1,26 @@
 package org.ghost.gestion_assurance.dao;
 
-
-import java.sql.Connection;
-import java.sql.DriverManager;
+import javax.persistence.EntityManager;
+import javax.persistence.EntityManagerFactory;
+import javax.persistence.Persistence;
 
 public class Database {
-    private final String server = "localhost";
-    private final String username = "postgres";
-    private final String password = "12345678";
-    private final String bd = "gestion_assurance";
-    private final String url = "jdbc:postgresql://"+server+":5432/"+bd;
-    private  Connection conn = null;
+    private static EntityManagerFactory emf;
 
-    public Connection getConnection(){
-        try{
-            Class.forName("org.postgresql.Driver");
-            if(conn==null){
-                conn = DriverManager.getConnection(url,username,password);
-                System.out.println("Connecté");
-            }
-        }catch (Exception ex){
-            conn = null;
-            System.out.println("Erreur "+ex);
+    // Initialisation une seule fois
+    static {
+        emf = Persistence.createEntityManagerFactory("PERSISTENCE");
+    }
+
+    // Obtenir un EntityManager
+    public static EntityManager getEntityManager() {
+        return emf.createEntityManager();
+    }
+
+    // Fermeture (à la fin de l'application)
+    public static void close() {
+        if (emf != null && emf.isOpen()) {
+            emf.close();
         }
-        return conn;
     }
 }

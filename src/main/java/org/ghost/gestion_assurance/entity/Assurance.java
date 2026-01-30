@@ -1,10 +1,22 @@
 package org.ghost.gestion_assurance.entity;
 
+import javax.persistence.*;
+
+@Entity
+@Table(name = "assurances")
 public class Assurance {
-    protected String nomClient;
-    protected String numeroContrat;
-    protected double montantCotisation;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     protected int id;
+
+    @Column(name = "nom_client")
+    protected String nomClient;
+
+    @Column(name = "numero_contrat")
+    protected String numeroContrat;
+
+    @Column(name = "montant_cotisation")
+    protected double montantCotisation;
 
     protected static int compteurContracts;
 
