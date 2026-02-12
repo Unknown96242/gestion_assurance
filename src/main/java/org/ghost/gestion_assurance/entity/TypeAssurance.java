@@ -15,8 +15,16 @@ public class TypeAssurance {
     @Column(name = "libelle")
     protected String libelle;
 
+    @OneToMany(mappedBy = "typeAssurance", fetch = FetchType.EAGER)
+    private List<Assurance> assurances;
+
+
     public String getLibelle() {
         return libelle;
     }
 
+    @Override
+    public String toString() {
+        return libelle;
+    }
 }

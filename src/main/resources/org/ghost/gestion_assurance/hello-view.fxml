@@ -56,6 +56,20 @@
                         <TextField fx:id="montant_tf" prefHeight="40.0" prefWidth="246.0" />
                      </children>
                   </HBox>
+                  <HBox alignment="CENTER_LEFT" prefHeight="56.0" prefWidth="630.0">
+                     <children>
+                        <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Type">
+                           <HBox.margin>
+                              <Insets left="25.0" />
+                           </HBox.margin>
+                        </Text>
+                        <ComboBox fx:id="typeAssurance_cbx" prefHeight="38.0" prefWidth="226.0">
+                           <HBox.margin>
+                              <Insets left="90.0" />
+                           </HBox.margin>
+                        </ComboBox>
+                     </children>
+                  </HBox>
                   <Separator prefHeight="11.0" prefWidth="715.0" />
                </children>
             </VBox>
@@ -150,6 +164,7 @@
             <TableColumn fx:id="numero_cln" prefWidth="157.59999084472656" text="Numero" />
             <TableColumn fx:id="nomClient_cln" prefWidth="255.199951171875" text="Nom client" />
             <TableColumn fx:id="montant_cln" prefWidth="181.60009765625" text="Montant" />
+            <TableColumn fx:id="typeAssurance_cln" prefWidth="181.60009765625" text="Type assurance" />
         </columns>
          <BorderPane.margin>
             <Insets bottom="4.0" left="4.0" right="4.0" top="4.0" />

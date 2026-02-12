@@ -28,4 +28,23 @@ public class TypeAssuranceDao {
         }
 
     }
+
+    public TypeAssurance getAssuranceByName(String name){
+        EntityManager em = Database.getEntityManager();
+
+        try{
+            String jpql = "SELECT t from TypeAssurance t WHERE LOWER(t.libelle) LIKE :chaine ";
+
+            TypedQuery<TypeAssurance> query = em.createQuery(jpql, TypeAssurance.class);
+            query.setParameter("chaine", "%" + name.toLowerCase() + "%");
+
+            return query.getSingleResult();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            throw new RuntimeException("Erreur lors de l'assurances", e);
+        } finally {
+            em.close();
+        }
+    }
 }

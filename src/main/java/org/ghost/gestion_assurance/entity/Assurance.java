@@ -18,6 +18,13 @@ public class Assurance {
     @Column(name = "montant_cotisation")
     protected double montantCotisation;
 
+    @ManyToOne
+    @JoinColumn(name = "id_TypeAssurance")
+    protected TypeAssurance typeAssurance;
+
+    //
+
+
     protected static int compteurContracts;
 
     public Assurance(String nomClient, String numeroContrat, double montantCotisation, int id) {
@@ -26,6 +33,7 @@ public class Assurance {
         this.montantCotisation = montantCotisation;
         this.id = id;
     }
+
 
     public Assurance() {}
 
@@ -39,7 +47,19 @@ public class Assurance {
         this.numeroContrat = generateNumContract();
     }
 
+    public Assurance(String nomClient, double montantCotisation, TypeAssurance type) {
+        compteurContracts++;
+
+        this.nomClient = nomClient;
+        this.montantCotisation = montantCotisation;
+        this.typeAssurance = type;
+
+        //GENRER LE NUMERO DE CONTRACT
+        this.numeroContrat = generateNumContract();
+    }
+
     private String generateNumContract(){
+
         return String.format("ASS%04d", compteurContracts);
     }
 
@@ -50,7 +70,7 @@ public class Assurance {
     public int getId() {
         return id;
     }
-/*public double calculerCoutTotal(int nbAnnee){
+    /*public double calculerCoutTotal(int nbAnnee){
         return calculerPrime() * nbAnnee;
     }*/
 
@@ -86,6 +106,13 @@ public class Assurance {
 
     public static void setCompteurContracts(int compteurContracts) {
         Assurance.compteurContracts = compteurContracts;
+    }
+    public void setTypeAssurance(TypeAssurance typeAssurance) {
+        this.typeAssurance = typeAssurance;
+    }
+
+    public TypeAssurance getTypeAssurance() {
+        return typeAssurance;
     }
 
     //REDEFINITION

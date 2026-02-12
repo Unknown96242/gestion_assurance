@@ -14,7 +14,6 @@ public class HelloApplication extends Application {
         FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("hello-view.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 850, 700);
         stage.setResizable(false);
-//        stage.setTitle("Hello!");
         stage.setScene(scene);
         stage.show();
     }

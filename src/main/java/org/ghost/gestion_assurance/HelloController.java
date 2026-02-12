@@ -79,6 +79,12 @@ public class HelloController extends Component implements Initializable {
     @FXML
     private Button clearFiltre_btn;
 
+    @FXML
+    private ComboBox<String> typeAssurance_cbx;
+
+    @FXML
+    private TableColumn<?, ?> typeAssurance_cln;
+
 
     public HelloController() {
         this.assuranceDao = new AssuranceDao();
@@ -120,6 +126,7 @@ public class HelloController extends Component implements Initializable {
         numero_cln.setCellValueFactory(new PropertyValueFactory<>("numeroContrat"));
         nomClient_cln.setCellValueFactory(new PropertyValueFactory<>("nomClient"));
         montant_cln.setCellValueFactory(new PropertyValueFactory<>("montantCotisation"));
+        typeAssurance_cln.setCellValueFactory(new PropertyValueFactory<>("typeAssurance"));
         affichageInfo_tab.setItems(assurances);
     }
 
@@ -151,7 +158,10 @@ public class HelloController extends Component implements Initializable {
         }
         String  nomClient = nomClient_tf.getText().trim();
         Double montant =Double.parseDouble(montant_tf.getText().trim()) ;
-        assuranceDao.insert(new Assurance(nomClient, montant));
+        TypeAssurance typeAssuranceSelectionne = typeAssuranceDao.getAssuranceByName(typeAssurance_cbx.getSelectionModel().getSelectedItem().toString().trim());
+
+        assuranceDao.insert(new Assurance(nomClient, montant, typeAssuranceSelectionne));
+
         initialiseTable();
         clearAssurance(event);
         toast.success("Assurance ajoutee avec succes");
@@ -203,6 +213,11 @@ public class HelloController extends Component implements Initializable {
 
     void getAllTypeAssurance(){
         ObservableList<String> type = typeAssuranceDao.findAllTypeAssuranceName();
+
+        typeAssurance_cbx.setItems(type);
+        typeAssurance_cbx.getItems().addAll();
+        typeAssurance_cbx.getSelectionModel().selectFirst();
+
         filter_cbx.setItems(type);
         filter_cbx.getItems().addAll();
         filter_cbx.getSelectionModel().selectFirst();
@@ -216,6 +231,7 @@ public class HelloController extends Component implements Initializable {
         assuranceActuelle.setNumeroContrat(assurance.getNumeroContrat());
         assuranceActuelle.setNomClient(assurance.getNomClient());
         assuranceActuelle.setMontantCotisation(assurance.getMontantCotisation());
+        assuranceActuelle.setTypeAssurance(assurance.getTypeAssurance());
 
         //Affichage sur les input
         nomClient_tf.setText(assurance.getNomClient().trim());
